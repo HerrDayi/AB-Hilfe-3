@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hilfe 3: Kriterien-Tabelle</title>
+    <style>
+        :root {
+            --primary: #143264;
+            --light: #f5f8fd;
+            --math-f: #334155;
+            --bg: #f8fafc;
+            --border: #cbd5e1;
+        }
+
+        html, body {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: -apple-system, sans-serif; background: var(--bg);
+            display: flex; flex-direction: column; overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .header {
+            padding: 20px; text-align: center; background: white;
+            border-bottom: 2px solid var(--primary); flex-shrink: 0;
+        }
+        .header h2 { margin: 0; font-size: 1.4rem; color: var(--primary); }
+        .header p { margin: 5px 0 0 0; font-size: 0.95rem; color: #64748b; }
+
+        .container {
+            flex-grow: 1; padding: 20px; overflow-y: auto;
+            max-width: 900px; margin: 0 auto; width: 100%; box-sizing: border-box;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+
+        .instruction {
+            background: #fffbeb; border: 1px solid #fef3c7; padding: 15px; border-radius: 10px;
+            color: #92400e; font-size: 0.95rem; line-height: 1.4; text-align: center;
+        }
+
+        /* Die Tabelle */
+        .criteria-table {
+            width: 100%; border-collapse: separate; border-spacing: 0 10px;
+        }
+
+        .criteria-table th {
+            text-align: left; padding: 10px 15px; font-size: 1rem; font-weight: bold;
+            color: var(--primary); border-bottom: 2px solid var(--border);
+        }
+
+        .row-card td {
+            background: white; padding: 18px 15px; border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border); vertical-align: middle;
+            font-size: 1rem; color: #334155; line-height: 1.5;
+        }
+        
+        .row-card td:first-child {
+            border-left: 1px solid var(--border); border-radius: 10px 0 0 10px;
+            font-weight: bold; color: var(--primary); width: 20%;
+        }
+
+        .row-card td:last-child {
+            border-right: 1px solid var(--border); border-radius: 0 10px 10px 0;
+            width: 40%; background: #f0f9ff; /* Leicht bläulicher Hintergrund zeigt an, dass hier etwas hin muss */
+        }
+
+        .row-card td:nth-child(2) { width: 40%; border-right: 1px dashed var(--border); }
+
+        /* Formel-Styling */
+        .formula {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
+            background: var(--light); 
+            padding: 5px 12px; 
+            border-radius: 6px;
+            display: inline-block; 
+            margin-top: 6px; 
+            color: var(--math-f);
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 600px) {
+            .criteria-table, .criteria-table tbody, .criteria-table tr, .criteria-table th, .criteria-table td {
+                display: block; width: 100% !important; box-sizing: border-box;
+            }
+            .criteria-table th { display: none; }
+            .row-card td { border: 1px solid var(--border) !important; border-radius: 0 !important; border-top: none !important;}
+            .row-card td:first-child { border-radius: 10px 10px 0 0 !important; border-top: 1px solid var(--border) !important; background: #e2e8f0;}
+            .row-card td:last-child { border-radius: 0 0 10px 10px !important; margin-bottom: 15px; min-height: 80px;}
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Hilfe 3: Kriterien-Tabelle</h2>
+    <p>Übersetze die Kriterien "eine Ableitung tiefer"</p>
+</div>
+
+<div class="container">
+    <div class="instruction">
+        <b>Tipp:</b> Eine Wendestelle von f(x) ist mathematisch gesehen einfach eine <b>Extremstelle der Ableitung f'(x)</b>. 
+    </div>
+
+    <table class="criteria-table">
+        <thead>
+            <tr>
+                <th>Bedingung</th>
+                <th>Bekannt: Extremstellen von f(x)</th>
+                <th>Neu: Wendestellen von f(x)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="row-card">
+                <td>Notwendige<br>Bedingung</td>
+                <td>
+                    Die 1. Ableitung muss null sein:<br>
+                    <span class="formula">f'(x) = 0</span>
+                </td>
+                <td>
+                    </td>
+            </tr>
+
+            <tr class="row-card">
+                <td>Hinreichend<br>(Möglichkeit 1)</td>
+                <td>
+                    ... und ein Vorzeichenwechsel:<br>
+                    <span class="formula">VZW bei f'(x)</span>
+                </td>
+                <td>
+                    </td>
+            </tr>
+
+            <tr class="row-card">
+                <td>Hinreichend<br>(Möglichkeit 2)</td>
+                <td>
+                    ... und die nächste Ableitung ungleich null:<br>
+                    <span class="formula">f''(x) &ne; 0</span>
+                </td>
+                <td>
+                    </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
